@@ -1,0 +1,185 @@
+.teams {
+  padding: 6rem 0;
+  background: #000;
+  position: relative;
+}
+
+.teams::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(170, 0, 0, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+.header { text-align: center; margin-bottom: 3rem; }
+
+.sectionTag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(255, 26, 26, 0.08);
+  border: 1px solid rgba(255, 26, 26, 0.28);
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--text-primary); margin-bottom: 1rem; }
+
+.titleAccent {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto; }
+
+.teamTabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.teamTabs::-webkit-scrollbar { display: none; }
+
+.teamTab {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.teamTab:hover { background: var(--bg-card2); color: var(--text-primary); border-color: rgba(255,26,26,0.3); }
+.teamTabActive { background: var(--bg-card2); }
+
+.tabInitials {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.tabName { font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.tabRank { margin-left: auto; font-size: 0.75rem; opacity: 0.7; }
+
+.teamDetail {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  animation: fade-in-up 0.4s ease;
+}
+
+.teamInfo { display: flex; align-items: flex-start; gap: 2rem; margin-bottom: 1.5rem; }
+
+.teamLogo {
+  width: 90px; height: 90px;
+  border-radius: 16px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255,26,26,0.05);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.teamMeta { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+
+.teamRegion, .teamSpec {
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.teamName { font-size: 1.6rem; font-weight: 900; color: var(--text-primary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+.teamStats { display: flex; gap: 2rem; }
+.tStat { display: flex; flex-direction: column; gap: 0.1rem; }
+.tStatVal { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); }
+.tStatLbl { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.winBar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+
+.winBarFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(255,26,26,0.5);
+}
+
+.rosterTitle { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 1rem; }
+
+.playerGrid { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.playerCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.playerCard:hover {
+  background: rgba(255, 26, 26, 0.05);
+  border-color: rgba(255, 26, 26, 0.2);
+  transform: translateX(4px);
+}
+
+.playerAvatar {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.playerInfo { flex: 1; }
+.playerName { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.1rem; }
+.playerRole { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+.playerKda { text-align: right; }
+.kdaVal { display: block; font-size: 1.1rem; font-weight: 800; color: var(--text-primary); }
+.kdaLbl { font-size: 0.68rem; color: var(--text-secondary); text-transform: uppercase; }
+
+/* Responsive */
+@media (max-width: 1024px) { .container { padding: 0 1.5rem; } }
+@media (max-width: 768px) { .teams { padding: 4rem 0; } .teamInfo { flex-direction: column; gap: 1rem; } .teamLogo { width: 70px; height: 70px; font-size: 1.4rem; } .teamName { font-size: 1.3rem; } .teamTabs { gap: 0.5rem; } .teamTab { padding: 0.6rem 1rem; } .tabName { display: none; } .teamDetail { padding: 1.5rem; } }
+@media (max-width: 480px) { .teams { padding: 3rem 0; } .container { padding: 0 1rem; } .teamStats { gap: 1.5rem; } .tStatVal { font-size: 1.2rem; } .playerCard { padding: 0.7rem 0.9rem; } .teamDetail { padding: 1.25rem; } }
+@media (max-width: 360px) { .teamTab { padding: 0.5rem 0.75rem; } .tabInitials { width: 28px; height: 28px; font-size: 0.65rem; } .tabRank { display: none; } }

@@ -1,0 +1,298 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  /* Only transition visual properties — NOT all, to avoid stacking-context flicker */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Backdrop on a pseudo-element so it never creates a stacking context on the navbar
+   itself — that would cause position:fixed children to anchor to the navbar. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar.scrolled::before {
+  background: rgba(0, 0, 0, 0.93);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: var(--border);
+  box-shadow: 0 0 30px rgba(255, 26, 26, 0.08);
+}
+
+.container {
+  position: relative;
+  z-index: 1;        /* sit above the ::before blur layer */
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 0 10px var(--primary));
+  animation: neon-flicker 8s ease-in-out infinite;
+}
+
+.logoText {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.logoAccent {
+  color: var(--primary);
+  text-shadow: 0 0 12px var(--primary), 0 0 30px rgba(255,26,26,0.4);
+}
+
+/* ── Nav links (desktop) ── */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.navLink {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.25s;
+  position: relative;
+  border-radius: 4px;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 2px;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  transition: transform 0.3s ease;
+  border-radius: 1px;
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(255,26,26,0.4);
+}
+
+.navLink:hover::after,
+.navLinkActive::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ── Register button ── */
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.registerBtn {
+  position: relative;
+  overflow: hidden;
+  padding: 0.6rem 1.4rem;
+  background: var(--secondary);
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.registerBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.registerBtn:hover::before { opacity: 1; }
+.registerBtn span { position: relative; z-index: 1; }
+
+.registerBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 26, 26, 0.5);
+}
+
+.mobileRegister { display: none; }
+
+.registerBtnMobile {
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  margin-top: 1rem;
+  border: none;
+}
+
+/* ── Hamburger ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: border-color 0.25s;
+}
+
+.hamburger:hover { border-color: var(--border); }
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s;
+  transform-origin: center;
+}
+
+.hamburgerOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background: var(--primary);
+}
+.hamburgerOpen span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburgerOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: var(--primary);
+}
+
+/* ── Mobile menu overlay ── */
+/* Rendered conditionally in JSX; displayed as block when present */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 998;  /* below menu (999) but above content */
+}
+
+/* ── Breakpoints ── */
+
+@media (max-width: 1024px) {
+  .container { padding: 0 1.5rem; }
+  .navLink { padding: 0.45rem 0.6rem; font-size: 0.8rem; }
+}
+
+/* Tablet + Mobile: show hamburger, slide-in menu */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .registerBtn { display: none; }
+  .mobileRegister { display: block; }
+
+  /* The mobile menu is position:fixed, but its parent (.navbar) must NOT have
+     backdrop-filter/transform/filter — we moved blur to ::before for exactly
+     this reason, so this stays correct. */
+  .navLinks {
+    position: fixed;
+    top: 0;           /* covers full viewport */
+    left: 0;
+    width: 80%;
+    max-width: 320px;
+    height: 100dvh;   /* dynamic viewport height — survives iOS address-bar hide */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: calc(var(--navbar-height) + 0.5rem) 0 2rem;
+    background: rgba(8, 0, 0, 0.98);
+    border-right: 1px solid var(--border);
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    /* NO backdrop-filter here — would re-introduce the stacking-context bug */
+  }
+
+  .navLinks.open {
+    transform: translateX(0);
+  }
+
+  .navLink {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 26, 26, 0.1);
+    border-radius: 0;
+    letter-spacing: 1.5px;
+  }
+
+  .navLink::after { display: none; }
+
+  .navLink:hover, .navLinkActive {
+    background: rgba(255, 26, 26, 0.08);
+    padding-left: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navLinks {
+    width: 100%;
+    max-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    height: auto;
+    max-height: 100dvh;
+  }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  .logoText { font-size: 1.2rem; letter-spacing: 2px; }
+}

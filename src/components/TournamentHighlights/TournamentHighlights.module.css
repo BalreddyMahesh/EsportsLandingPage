@@ -1,0 +1,609 @@
+.section {
+  padding: 6rem 0;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.matrix {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.scanLine {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 26, 26, 0.6), transparent);
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Ticker ── */
+.ticker {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 38px;
+  background: rgba(170, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  z-index: 5;
+  border-bottom: 1px solid rgba(255, 26, 26, 0.5);
+  overflow: hidden;
+}
+
+.tickerLive {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: white;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255,255,255,0.3);
+  padding-right: 1.5rem;
+}
+
+.liveDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: pulse-glow-green 1s ease-in-out infinite;
+}
+
+.tickerMsg {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  animation: fade-in-up 0.4s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(255, 26, 26, 0.1);
+  border: 1px solid rgba(255, 26, 26, 0.35);
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.titleAccent {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── Champion spotlight ── */
+.spotlight {
+  position: relative;
+  background: linear-gradient(135deg, rgba(140, 0, 0, 0.15) 0%, rgba(0,0,0,0.4) 100%);
+  border: 1px solid rgba(255, 26, 26, 0.4);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  animation: border-pulse 3s ease-in-out infinite;
+}
+
+/* HUD corners */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 20px; height: 20px;
+  border-top: 2px solid var(--primary);
+  border-left: 2px solid var(--primary);
+  border-top-left-radius: 4px;
+}
+
+.spotlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 20px; height: 20px;
+  border-bottom: 2px solid var(--primary);
+  border-right: 2px solid var(--primary);
+  border-bottom-right-radius: 4px;
+}
+
+.spotlightGlow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px; height: 200px;
+  background: radial-gradient(ellipse, rgba(255,26,26,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.spotlightBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.spotlightTop { margin-bottom: 1.75rem; }
+
+.spotlightMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.spotlightGame {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.spotlightDate {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.spotlightTitle {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.spotlightSub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Scoreboard ── */
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem;
+  background: rgba(0,0,0,0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(255,26,26,0.2);
+  margin-bottom: 2rem;
+}
+
+.teamSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.winnerSide .teamFull { color: white; }
+
+.teamTag {
+  width: 64px; height: 64px;
+  border: 2px solid;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: rgba(255,26,26,0.1);
+}
+
+.teamFull {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.winLabel {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffd700;
+  text-transform: uppercase;
+}
+
+.runnerLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.scoreCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.scoreNum {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 20px rgba(255,26,26,0.7);
+  letter-spacing: 2px;
+}
+
+.scoreLabel {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.fireEmoji { font-size: 1.4rem; animation: fire 1.5s ease-in-out infinite; }
+
+/* ── Spotlight stats ── */
+.spotlightStats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 1.25rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.sStat {
+  flex: 1;
+  text-align: center;
+}
+
+.sStatVal {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 12px rgba(255,26,26,0.5);
+}
+
+.sStatLbl {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sDivider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+/* ── Bottom grid ── */
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.panelDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+}
+
+/* ── Results panel ── */
+.resultsPanel, .mvpPanel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+  /* stagger animation — plays on mount, no observer needed */
+  animation: slide-in-left 0.45s ease both;
+  position: relative;
+  cursor: default;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.resultRow:hover {
+  background: rgba(255, 26, 26, 0.06);
+  border-color: rgba(255, 26, 26, 0.25);
+}
+
+.resultGame {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 50px;
+  flex-shrink: 0;
+}
+
+.resultTeams {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.resultWinner {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  min-width: 34px;
+  text-align: center;
+}
+
+.resultLoser {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  min-width: 34px;
+  text-align: center;
+}
+
+.resultScore {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.scoreWin { color: var(--primary); text-shadow: 0 0 8px rgba(255,26,26,0.5); }
+.scoreDraw { color: #ffd700; }
+.scoreDash { color: var(--text-muted); font-size: 0.8rem; }
+
+.resultMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  min-width: 70px;
+}
+
+.resultStage {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.resultDate {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+/* ── MVP panel ── */
+.mvpList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mvpCard {
+  padding: 1.25rem;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  /* stagger on mount */
+  animation: slide-in-right 0.45s ease both;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.mvpCard:hover {
+  background: rgba(255, 26, 26, 0.06);
+  border-color: rgba(255, 26, 26, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 26, 26, 0.1);
+}
+
+/* Header row inside card */
+.mvpHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mvpRank { font-size: 1.7rem; flex-shrink: 0; line-height: 1; }
+
+.mvpInfo { flex: 1; min-width: 0; }
+.mvpName { display: block; font-size: 0.98rem; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mvpMeta { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mvpRole {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  background: rgba(255,26,26,0.1);
+  border: 1px solid rgba(255,26,26,0.25);
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.mvpStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.mvpStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.mvpStat span { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); }
+.mvpStat small { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.mvpBarWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mvpBarTrack {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mvpBarFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 6px currentColor;
+}
+
+.mvpBarLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Score colours */
+.scoreLose { color: var(--text-muted); }
+
+/* Small coloured indicator dot on the right edge of a result row */
+.resultIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .container { padding: 2.5rem 1.5rem 0; }
+}
+
+@media (max-width: 900px) {
+  .section { padding: 4.5rem 0; }
+  .bottomGrid { grid-template-columns: 1fr; }
+  .scoreboard { gap: 1rem; padding: 1.5rem 1rem; }
+  .teamTag { width: 52px; height: 52px; font-size: 0.95rem; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 3.5rem 0; }
+  .container { padding: 2rem 1rem 0; }
+  .spotlight { padding: 1.5rem 1.25rem; }
+  .scoreboard { flex-direction: column; gap: 1rem; }
+  .teamSide { flex-direction: row; gap: 1rem; }
+  .scoreCenter { flex-direction: row; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; width: 100%; justify-content: center; }
+  .spotlightStats { gap: 0; }
+  .resultTeams { gap: 0.5rem; }
+  .ticker { padding: 0 1rem; }
+}
+
+@media (max-width: 480px) {
+  .spotlight::before, .spotlight::after { display: none; }
+  .mvpCard { gap: 0.5rem; }
+  .mvpStats { gap: 0.5rem; }
+  .resultMeta { display: none; }
+}

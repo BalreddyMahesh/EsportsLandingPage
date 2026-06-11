@@ -1,0 +1,116 @@
+.footer { background: var(--bg-card); border-top: 1px solid var(--border); overflow: hidden; }
+
+.topBar { background: linear-gradient(135deg, rgba(170, 0, 0, 0.2), rgba(255, 26, 26, 0.1)); border-bottom: 1px solid var(--border); padding: 2rem 0; }
+.topBarContent { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+.newsletter { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.newsletter h3 { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem; }
+.newsletter p { font-size: 0.875rem; color: var(--text-secondary); }
+
+.newsletterForm { display: flex; gap: 0.75rem; flex-shrink: 0; flex-wrap: wrap; }
+
+.emailInput {
+  padding: 0.7rem 1.2rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  width: 250px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  font-family: inherit;
+}
+
+.emailInput::placeholder { color: var(--text-muted); }
+.emailInput:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255, 26, 26, 0.1); background: rgba(255, 26, 26, 0.03); }
+
+.subscribeBtn {
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.subscribeBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 26, 26, 0.4); }
+
+.main { max-width: 1400px; margin: 0 auto; padding: 3.5rem 2rem; display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; }
+
+.logo { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.logoIcon { font-size: 1.5rem; filter: drop-shadow(0 0 10px var(--primary)); animation: neon-flicker 8s ease-in-out infinite; }
+.logoText { font-size: 1.4rem; font-weight: 800; letter-spacing: 3px; color: var(--text-primary); text-transform: uppercase; }
+.logoAccent { color: var(--primary); text-shadow: 0 0 12px var(--primary); }
+
+.brandDesc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; max-width: 320px; }
+
+.socials { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+.socialLink {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.25s;
+}
+
+.socialLink:hover {
+  background: rgba(255,26,26,0.1);
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-primary);
+}
+
+.registerBtn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.registerBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 26, 26, 0.4); }
+
+.linksGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+.linkGroupTitle { font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--text-primary); margin-bottom: 1rem; }
+
+.linkGroup ul { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.footerLink { font-size: 0.85rem; color: var(--text-secondary); transition: color 0.2s, transform 0.2s; display: inline-block; }
+.footerLink:hover { color: var(--primary); transform: translateX(4px); }
+
+/* Games ticker */
+.gamesTicker { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; background: rgba(255,26,26,0.02); }
+
+.tickerTrack { display: flex; animation: ticker-scroll 22s linear infinite; width: max-content; }
+
+.tickerItem { display: flex; align-items: center; gap: 0.75rem; padding: 0 2rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+
+.tickerDot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 4px var(--primary); flex-shrink: 0; }
+
+.bottom { max-width: 1400px; margin: 0 auto; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.copyright { font-size: 0.8rem; color: var(--text-muted); }
+.bottomLinks { display: flex; gap: 1.5rem; }
+.bottomLink { font-size: 0.8rem; color: var(--text-muted); transition: color 0.2s; }
+.bottomLink:hover { color: var(--primary); }
+
+@media (max-width: 1100px) { .main { grid-template-columns: 1fr 2fr; gap: 3rem; } .linksGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .topBarContent { padding: 0 1.5rem; } .main { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem; } .brandDesc { max-width: 100%; } .linksGrid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } .newsletter { flex-direction: column; align-items: flex-start; } .newsletterForm { width: 100%; } .emailInput { flex: 1; width: auto; } }
+@media (max-width: 600px) { .topBarContent { padding: 0 1rem; } .main { padding: 2rem 1rem; } .bottom { padding: 1rem; flex-direction: column; text-align: center; } .linksGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .newsletterForm { flex-direction: column; } .emailInput { width: 100%; } .subscribeBtn { width: 100%; } .linksGrid { gap: 1rem; } }
+@media (max-width: 360px) { .socials { gap: 0.35rem; } .socialLink { width: 36px; height: 36px; font-size: 0.9rem; } }

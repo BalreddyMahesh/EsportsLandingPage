@@ -1,0 +1,129 @@
+.sponsors { padding: 6rem 0; background: linear-gradient(180deg, var(--bg-card) 0%, #000 100%); }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+.header { text-align: center; margin-bottom: 3.5rem; }
+
+.sectionTag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffd700;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--text-primary); margin-bottom: 1rem; }
+
+.titleAccent {
+  background: linear-gradient(135deg, #ffd700, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 440px; margin: 0 auto; }
+
+.tierWrapper { margin-bottom: 3rem; }
+
+.tierLabel { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+
+.tierBadge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border: 1px solid;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tierOne { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.tierTwo { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.tierThree { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+.sponsorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  text-align: center;
+}
+
+.sponsorCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,26,26,0.3);
+  background: var(--bg-card3);
+}
+
+.sponsorLogo {
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.sponsorCard:hover .sponsorLogo { box-shadow: 0 0 20px rgba(255,26,26,0.3); transform: scale(1.05); }
+
+.sponsorName { font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.sponsorTagline { font-size: 0.7rem; color: var(--text-secondary); max-width: 140px; line-height: 1.4; }
+
+.size_lg { min-width: 200px; padding: 2rem; }
+.size_lg .sponsorLogo { width: 100px; height: 100px; font-size: 2.5rem; }
+.size_lg .sponsorName { font-size: 1.2rem; }
+.size_md { min-width: 160px; }
+.size_md .sponsorLogo { width: 80px; height: 80px; font-size: 2rem; }
+.size_md .sponsorName { font-size: 1rem; }
+.size_sm { min-width: 120px; padding: 1rem; gap: 0.5rem; }
+.size_sm .sponsorLogo { width: 55px; height: 55px; font-size: 1.4rem; }
+.size_sm .sponsorName { font-size: 0.8rem; }
+
+.partnerCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 3rem;
+  background: linear-gradient(135deg, rgba(255, 26, 26, 0.05), rgba(170, 0, 0, 0.05));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-top: 2rem;
+}
+
+.partnerCtaContent h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.4rem; }
+.partnerCtaContent p { font-size: 0.9rem; color: var(--text-secondary); }
+
+.partnerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.partnerBtn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 26, 26, 0.45); }
+
+@media (max-width: 1024px) { .container { padding: 0 1.5rem; } }
+@media (max-width: 768px) { .sponsors { padding: 4rem 0; } .tierOne { gap: 1rem; } .size_lg { min-width: 150px; } .partnerCta { flex-direction: column; text-align: center; padding: 1.5rem; } .partnerBtn { width: 100%; max-width: 220px; justify-content: center; } }
+@media (max-width: 480px) { .sponsors { padding: 3rem 0; } .container { padding: 0 1rem; } .size_lg { min-width: 130px; padding: 1.25rem; } .size_md { min-width: 120px; padding: 1.25rem; } .size_sm { min-width: 100px; } .tierTwo { gap: 0.75rem; } .tierThree { gap: 0.5rem; } }
+@media (max-width: 360px) { .sponsorCard { padding: 0.75rem; } }
